@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUCE librería</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</head>
+<body>
+<div th:replace="./fragments/nav :: navbar"></div>
+
+
+<!--Formulario-->
+<!--pattern: regex en el navegador; @Pattern: regex en el servidor-->
+<h2 class="text-center mb-20 italic bold text-2xl">Registo de Libros</h2>
+<form action="/libros/registrarLibro" method="post" th:object="${libro}" class="max-w-sm mx-auto space-y-4">
+    <div>
+        <!--Sin la clase "block": si la tiene, Tailwind le da display:block y anula el atributo hidden-->
+        <input hidden th:field="*{id}" type="number" name="id" id="id" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+    </div>
+    <div>
+        <label for="titulo" class="block mb-2.5 text-sm font-medium text-heading">Titulo</label>
+        <input th:field="*{titulo}" type="text" name="titulo" id="titulo" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required
+               minlength="2" maxlength="100" pattern="[\p{L}0-9¿¡][\p{L}0-9 .,:;¿?¡!\(\)'\-]*"
+               title="Letras, números, espacios y . , : ; ¿ ? ¡ ! ( ) ' -" />
+        <!--Mensaje de validación-->
+        <p th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <div>
+        <label for="editorial" class="block mb-2.5 text-sm font-medium text-heading">Editorial</label>
+        <input th:field="*{editorial}" type="text" id="editorial" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required
+               maxlength="60" pattern="[\p{L}0-9][\p{L}0-9 .,&amp;'\-]*"
+               title="Letras, números, espacios y . , &amp; ' -" />
+        <p th:if="${#fields.hasErrors('editorial')}" th:errors="*{editorial}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <div>
+        <label for="genero" class="block mb-2.5 text-sm font-medium text-heading">Género</label>
+        <input th:field="*{genero}" type="text" name="genero" id="genero" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required
+               minlength="3" maxlength="30" pattern="\p{L}+( \p{L}+)*"
+               title="Solo letras y un espacio entre palabras" />
+        <p th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <div>
+        <label for="numero_paginas" class="block mb-2.5 text-sm font-medium text-heading"># páginas</label>
+        <input th:field="*{numero_paginas}" type="text" id="numero_paginas" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="" required
+               pattern="[0-9]{1,5}" title="Número entero entre 1 y 10000" />
+        <p th:if="${#fields.hasErrors('numero_paginas')}" th:errors="*{numero_paginas}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <!--Nuevo: autor-->
+    <div>
+        <label for="autor" class="block mb-2.5 text-sm font-medium text-heading">Autor</label>
+        <input th:field="*{autor}" type="text" id="autor" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="Gabriel García Márquez" required
+               minlength="3" maxlength="60" pattern="\p{L}+\.?([ '\-]\p{L}+\.?)*"
+               title="Letras, espacios, punto, apóstrofo y guion" />
+        <p th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <!--Nuevo: ISBN-->
+    <div>
+        <label for="isbn" class="block mb-2.5 text-sm font-medium text-heading">ISBN</label>
+        <input th:field="*{isbn}" type="text" id="isbn" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="978-84-376-0494-7" required
+               maxlength="17" pattern="97[89](-?[0-9]){10}"
+               title="13 dígitos que empiezan con 978 o 979; guiones opcionales" />
+        <p th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <!--Nuevo: año de publicación-->
+    <div>
+        <label for="anio_publicacion" class="block mb-2.5 text-sm font-medium text-heading">Año de publicación</label>
+        <input th:field="*{anio_publicacion}" type="text" id="anio_publicacion" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" th:errorclass="border-red-500" placeholder="1967" required
+               maxlength="4" pattern="1[5-9][0-9]{2}|20[0-2][0-9]"
+               title="Año de 4 dígitos entre 1500 y 2029" />
+        <p th:if="${#fields.hasErrors('anio_publicacion')}" th:errors="*{anio_publicacion}" class="mt-1 text-sm text-red-600"></p>
+    </div>
+    <button type="submit">Enviar</button>
+</form>
+
+</body>
+</html>
